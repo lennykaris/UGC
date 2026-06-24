@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+
+  /* Brand Colors */
+  --color-brand-base: #070B13;
+  --color-brand-ink: #F5F7FA;
+  --color-brand-accent: #00E5FF;
+  --color-brand-card: #0F172A;
+  --color-brand-border: rgba(0, 229, 255, 0.15);
+  --color-mpesa-green: #006600;
+
+  /* Rounded edges */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Shadows - 0 1px 3px rgba(0,0,0,0.12) max, no glows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-base);
+    background-image: radial-gradient(circle at 50% 0%, #0E1E2F 0%, #070B13 70%);
+    background-attachment: fixed;
+    color: var(--color-brand-ink);
+    font-family: var(--font-outfit);
+  }
+}
+
+/* Custom Design Utilities */
+.brand-display {
+  font-family: var(--font-bebas);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #F5F7FA 30%, #00E5FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-glow {
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+}
+
+.brand-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.15) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 229, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand-card:hover {
+  border-color: rgba(0, 229, 255, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.brand-btn-primary {
+  background: linear-gradient(135deg, #00E5FF 0%, #00E1C4 100%);
+  color: #030712;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 12px 24px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 229, 255, 0.25);
+  border: none;
+}
+
+.brand-btn-primary:hover {
+  box-shadow: 0 6px 18px rgba(0, 229, 255, 0.45);
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.brand-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.brand-btn-secondary {
+  background-color: rgba(15, 23, 42, 0.2);
+  color: #00E5FF;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 24px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.brand-btn-secondary:hover {
+  background-color: rgba(0, 229, 255, 0.08);
+  border-color: #00E5FF;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.brand-btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.brand-input {
+  background-color: rgba(7, 11, 19, 0.5);
+  color: var(--color-brand-ink);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-height: 48px;
+  width: 100%;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.brand-input:focus {
+  border-color: #00E5FF;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.1), inset 0 1px 1px rgba(0, 0, 0, 0.15);
+  background-color: rgba(7, 11, 19, 0.75);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
